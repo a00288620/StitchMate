@@ -1,13 +1,71 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Mobile-First Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#FFF8F0] text-[#3E1F00];
+  }
+  
+  button {
+    @apply cursor-pointer transition-all duration-300;
+  }
+  
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FFF8F0];
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .btn-primary {
+    @apply bg-[#D4AF37] text-[#3E1F00] font-bold py-3 px-6 rounded-lg hover:shadow-lg transition-shadow;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-[#D4AF37] text-[#D4AF37] font-bold py-3 px-6 rounded-lg hover:bg-[#D4AF37] hover:text-[#3E1F00] transition-all;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow;
+  }
+  
+  .section-title {
+    @apply text-2xl font-bold text-[#3E1F00] mb-4;
+  }
+  
+  .filter-chip {
+    @apply px-4 py-2 rounded-full whitespace-nowrap font-semibold transition-all cursor-pointer;
+  }
+  
+  .filter-chip-active {
+    @apply bg-[#D4AF37] text-[#3E1F00];
+  }
+  
+  .filter-chip-inactive {
+    @apply bg-white border-2 border-[#D4AF37] text-[#D4AF37];
+  }
+}
+
+/* Responsive Typography */
+@media (max-width: 480px) {
+  @layer base {
+    h1 { @apply text-2xl; }
+    h2 { @apply text-xl; }
+    h3 { @apply text-lg; }
+  }
+}
+
+@media (min-width: 481px) {
+  @layer base {
+    h1 { @apply text-3xl; }
+    h2 { @apply text-2xl; }
+    h3 { @apply text-xl; }
+  }
 }
